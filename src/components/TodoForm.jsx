@@ -10,7 +10,11 @@ function TodoForm({ input, setInput, addTodo }) {
 
   return (
     <form className="todo-form" onSubmit={handleSubmit}>
+      <label htmlFor="todo-input" className="sr-only">
+        Kegiatan baru
+      </label>
       <input
+        id="todo-input"
         type="text"
         placeholder="Tambahkan kegiatan..."
         value={input}

@@ -1,4 +1,8 @@
-function TodoForm({ input, setInput, addTodo }) {
+import { useState } from "react";
+
+function TodoForm({ addTodo }) {
+  const [input, setInput] = useState("");
+
   const handleSubmit = (e) => {
     e.preventDefault();
 

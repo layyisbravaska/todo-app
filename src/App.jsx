@@ -11,7 +11,6 @@ function App() {
     return savedTodos ? JSON.parse(savedTodos) : [];
   });
 
-  const [input, setInput] = useState("");
   const [filter, setFilter] = useState("all");
 
   useEffect(() => {
@@ -57,7 +56,7 @@ function App() {
       <h1>My To-Do List</h1>
       <p>Kelola daftar kegiatanmu dengan mudah.</p>
 
-      <TodoForm input={input} setInput={setInput} addTodo={addTodo} />
+      <TodoForm addTodo={addTodo} />
 
       <TodoFilter filter={filter} setFilter={setFilter} />
 

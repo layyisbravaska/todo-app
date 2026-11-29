@@ -25,7 +25,14 @@ function TodoItem({ todo, toggleTodo, deleteTodo, editTodo }) {
         </div>
       ) : (
         <>
-          <span onClick={() => toggleTodo(todo.id)}>{todo.text}</span>
+          <label className="todo-label">
+            <input
+              type="checkbox"
+              checked={todo.completed}
+              onChange={() => toggleTodo(todo.id)}
+            />
+            <span>{todo.text}</span>
+          </label>
 
           <div className="actions">
             <button onClick={() => setIsEditing(true)}>Edit</button>

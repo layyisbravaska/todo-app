@@ -20,9 +20,14 @@ function TodoItem({ todo, toggleTodo, deleteTodo, editTodo }) {
     <li className={todo.completed ? "completed" : ""}>
       {isEditing ? (
         <div className="edit-area">
+          <label htmlFor={`edit-${todo.id}`} className="sr-only">
+            Edit kegiatan
+          </label>
           <input
+            id={`edit-${todo.id}`}
             value={editText}
             onChange={(e) => setEditText(e.target.value)}
+            autoFocus
           />
 
           <button onClick={handleEdit}>Simpan</button>

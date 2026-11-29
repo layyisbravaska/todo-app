@@ -45,8 +45,20 @@ function TodoItem({ todo, toggleTodo, deleteTodo, editTodo }) {
           </label>
 
           <div className="actions">
-            <button onClick={() => setIsEditing(true)}>Edit</button>
-            <button onClick={() => deleteTodo(todo.id)}>Hapus</button>
+            <button
+              type="button"
+              onClick={() => setIsEditing(true)}
+              aria-label={`Edit: ${todo.text}`}
+            >
+              Edit
+            </button>
+            <button
+              type="button"
+              onClick={() => deleteTodo(todo.id)}
+              aria-label={`Hapus: ${todo.text}`}
+            >
+              Hapus
+            </button>
           </div>
         </>
       )}

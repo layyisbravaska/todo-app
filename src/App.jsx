@@ -20,7 +20,7 @@ function App() {
   const addTodo = (text) => {
     const newTodo = {
       id: Date.now(),
-      text: text,
+      text: text.trim(),
       completed: false,
     };
 
@@ -41,7 +41,9 @@ function App() {
 
   const editTodo = (id, newText) => {
     setTodos(
-      todos.map((todo) => (todo.id === id ? { ...todo, text: newText } : todo)),
+      todos.map((todo) =>
+        todo.id === id ? { ...todo, text: newText.trim() } : todo,
+      ),
     );
   };
 

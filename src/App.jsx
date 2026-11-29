@@ -54,7 +54,7 @@ function App() {
   });
 
   return (
-    <div className="app">
+    <main className="app">
       <h1>My To-Do List</h1>
       <p>Kelola daftar kegiatanmu dengan mudah.</p>
 
@@ -68,7 +68,7 @@ function App() {
         deleteTodo={deleteTodo}
         editTodo={editTodo}
       />
-    </div>
+    </main>
   );
 }
 

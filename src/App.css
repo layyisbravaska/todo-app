@@ -37,7 +37,7 @@ p {
 .todo-form input {
   flex: 1;
   padding: 12px;
-  border: 1px solid #ccc;
+  border: 1px solid #767676;
   border-radius: 6px;
   font-size: 16px;
 }

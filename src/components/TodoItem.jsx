@@ -11,6 +11,11 @@ function TodoItem({ todo, toggleTodo, deleteTodo, editTodo }) {
     setIsEditing(false);
   };
 
+  const handleCancel = () => {
+    setEditText(todo.text);
+    setIsEditing(false);
+  };
+
   return (
     <li className={todo.completed ? "completed" : ""}>
       {isEditing ? (
@@ -21,7 +26,7 @@ function TodoItem({ todo, toggleTodo, deleteTodo, editTodo }) {
           />
 
           <button onClick={handleEdit}>Simpan</button>
-          <button onClick={() => setIsEditing(false)}>Batal</button>
+          <button onClick={handleCancel}>Batal</button>
         </div>
       ) : (
         <>

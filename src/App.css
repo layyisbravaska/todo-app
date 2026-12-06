@@ -1,3 +1,26 @@
+:root {
+  --bg-page: #f4f6f8;
+  --bg-card: #ffffff;
+  --bg-item: #f8f8f8;
+  --bg-filter: #dddddd;
+  --bg-nav-hover: #eef2ff;
+
+  --text-main: #1f2937;
+  --text-muted: #666666;
+  --text-dark: #111111;
+  --text-white: #ffffff;
+
+  --accent-primary: #2563eb;
+  --accent-primary-hover: #1d4ed8;
+  --accent-dark: #333333;
+  --accent-warning: #f59e0b;
+  --accent-danger: #dc2626;
+
+  --border-input: #767676;
+  --border-subtle: #e5e7eb;
+}
+
+/* ====== 1. DASAR & LAYOUT UTAMA =====*/
 * {
   box-sizing: border-box;
 }
@@ -5,58 +28,117 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #f4f6f8;
+  font-size: 16px;
+  line-height: 1.5;
+  background-color: var(--bg-page);
+  color: var(--text-main);
 }
 
 .app {
   width: 90%;
   max-width: 700px;
-  margin: 50px auto;
+  margin: 40px auto;
   padding: 30px;
-  background: white;
+  background-color: var(--bg-card);
   border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 }
 
 h1 {
-  margin-bottom: 8px;
+  margin: 0 0 8px;
+  font-size: 1.75rem;
+  line-height: 1.25;
   text-align: center;
+  color: var(--text-dark);
 }
 
 p {
-  color: #666;
+  margin: 0 0 12px;
+  color: var(--text-muted);
   text-align: center;
+}
+
+/* ====== 2. NAVBAR =====*/
+nav[aria-label="Navigasi utama"] {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+nav[aria-label="Navigasi utama"] a {
+  text-decoration: none;
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+nav[aria-label="Navigasi utama"] a:hover {
+  background-color: var(--bg-nav-hover);
+  color: var(--accent-primary-hover);
+}
+
+/* ====== 3. FORM TAMBAH TODO & PESAN ERROR =====*/
+.form-wrapper {
+  margin: 24px 0 18px;
 }
 
 .todo-form {
   display: flex;
   gap: 10px;
-  margin: 25px 0;
 }
 
 .todo-form input {
   flex: 1;
   min-width: 0;
   padding: 12px;
-  border: 1px solid #767676;
+  border: 1px solid var(--border-input);
   border-radius: 6px;
-  font-size: 16px;
+  font-size: 1rem;
+  color: var(--text-main);
+  background-color: var(--bg-card);
 }
 
+.todo-form button {
+  background-color: var(--accent-primary);
+  color: var(--text-white);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.todo-form button:hover {
+  background-color: var(--accent-primary-hover);
+}
+
+.form-error {
+  margin: 8px 0 0;
+  color: var(--accent-danger);
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+/* ====== 4. BUTTONS =====*/
 button {
   border: none;
   padding: 10px 14px;
   border-radius: 6px;
   cursor: pointer;
-  background: #333;
-  color: white;
+  background-color: var(--accent-dark);
+  color: var(--text-white);
+  font-size: 0.9rem;
+  white-space: nowrap;
 }
 
-.todo-form button {
-  background: #2563eb;
-  flex-shrink: 0;
+button:hover {
+  opacity: 0.92;
 }
 
+/* ====== 5. FILTER TODO ===== */
 .filter {
   display: flex;
   flex-wrap: wrap;
@@ -66,15 +148,16 @@ button {
 }
 
 .filter button {
-  background: #ddd;
-  color: #333;
+  background-color: var(--bg-filter);
+  color: var(--accent-dark);
 }
 
 .filter button.active {
-  background: #2563eb;
-  color: white;
+  background-color: var(--accent-primary);
+  color: var(--text-white);
 }
 
+/* ====== 6. DAFTAR TODO & ITEM ===== */
 .todo-list {
   list-style: none;
   padding: 0;
@@ -85,37 +168,60 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
   padding: 14px;
   margin-bottom: 10px;
-  background: #f8f8f8;
+  background-color: var(--bg-item);
   border-radius: 8px;
 }
 
-.todo-list li span {
-  cursor: pointer;
+.todo-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   flex: 1;
+  min-width: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.todo-label input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.todo-label span {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
   text-align: left;
 }
 
 .todo-list li.completed span {
   text-decoration: line-through;
-  color: #666;
+  color: var(--text-muted);
 }
 
+/* ====== 7. TOMBOL EDIT & HAPUS ===== */
 .actions {
   display: flex;
   gap: 6px;
+  flex-shrink: 0;
 }
 
 .actions button:first-child {
-  background: #f59e0b;
-  color: #111;
+  background-color: var(--accent-warning);
+  color: var(--text-dark);
 }
 
 .actions button:last-child {
-  background: #dc2626;
+  background-color: var(--accent-danger);
+  color: var(--text-white);
 }
 
+/* ====== 8. AREA EDIT INLINE ===== */
 .edit-area {
   display: flex;
   flex-wrap: wrap;
@@ -127,13 +233,61 @@ button {
 .edit-area input {
   flex: 1 1 10rem;
   min-width: 0;
-  padding: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-input);
+  border-radius: 6px;
+  font-size: 0.95rem;
 }
 
 .empty {
   padding: 20px;
 }
 
+/* ====== 9. HALAMAN POSTS & POST DETAIL ===== */
+.app ul:not(.todo-list) {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.app ul:not(.todo-list) li a {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background-color: var(--bg-item);
+  border: 1px solid var(--border-subtle);
+  color: var(--accent-primary-hover);
+  text-decoration: none;
+  text-align: left;
+  font-weight: 500;
+}
+
+.app ul:not(.todo-list) li a:hover {
+  background-color: var(--bg-nav-hover);
+}
+
+.app article {
+  text-align: left;
+  padding: 16px;
+  margin: 16px 0;
+  border-radius: 8px;
+  background-color: var(--bg-item);
+  border: 1px solid var(--border-subtle);
+}
+
+.app article p {
+  text-align: left;
+  color: var(--text-main);
+}
+
+.app a {
+  color: var(--accent-primary-hover);
+}
+
+/* ====== 10. HELPER AKSESIBILITAS ===== */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -146,32 +300,22 @@ button {
   border: 0;
 }
 
-.todo-label {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  flex: 1;
-  cursor: pointer;
-}
-
-.todo-label input {
-  width: 1.1rem;
-  height: 1.1rem;
-  flex-shrink: 0;
-}
-
-.filter button,
-.actions button,
-.edit-area button {
-  white-space: nowrap;
-}
-
+/* ====== 11. RESPONSIF ===== */
 @media (max-width: 480px) {
   .app {
     width: 100%;
     margin: 0;
     padding: 16px;
     border-radius: 0;
+    box-shadow: none;
+  }
+
+  h1 {
+    font-size: 1.45rem;
+  }
+
+  .todo-form {
+    gap: 8px;
   }
 
   .todo-list li {
@@ -182,6 +326,6 @@ button {
   .actions button,
   .edit-area button {
     padding: 8px 10px;
-    font-size: 14px;
+    font-size: 0.85rem;
   }
 }

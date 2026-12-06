@@ -1,15 +1,20 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 function Posts() {
   const [posts, setPosts] = useState([]);
-  const [status, setStatus] = useState("loading"); // "loading" | "error" | "success"
+  const [status, setStatus] = useState("loading");
   const [errorMessage, setErrorMessage] = useState("");
+  const [retryCount, setRetryCount] = useState(0);
+
+  const handleRetry = useCallback(() => {
+    setRetryCount((prev) => prev + 1);
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
 
-    async function fetchPosts() {
+    async function loadPosts() {
       setStatus("loading");
       setErrorMessage("");
 
@@ -35,12 +40,9 @@ function Posts() {
       }
     }
 
-    fetchPosts();
-
-    return () => {
-      controller.abort();
-    };
-  }, []);
+    loadPosts();
+    return () => controller.abort();
+  }, [retryCount]);
 
   return (
     <main className="app">
@@ -51,6 +53,9 @@ function Posts() {
       {status === "error" && (
         <div role="alert">
           <p>{errorMessage}</p>
+          <button type="button" onClick={handleRetry}>
+            Coba Lagi
+          </button>
         </div>
       )}
 

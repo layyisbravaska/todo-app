@@ -287,6 +287,22 @@ button:hover {
   color: var(--accent-primary-hover);
 }
 
+.app [role="alert"] button {
+  display: block;
+  margin: 14px auto 0;
+}
+
+/* Menengahkan tombol Coba Lagi dan memberi jarak ke link di bawahnya */
+.app [role="alert"] button {
+  display: block;
+  margin: 14px auto 20px;
+}
+
+/* Memberi jarak tambahan untuk link kembali di halaman detail */
+.app > p:last-child {
+  margin-top: 16px;
+}
+
 /* ====== 10. HELPER AKSESIBILITAS ===== */
 .sr-only {
   position: absolute;

@@ -1,9 +1,13 @@
 import { useEffect, useState } from "react";
+import { Link, Route, Routes } from "react-router-dom";
 import "./App.css";
 
 import TodoForm from "./components/TodoForm";
 import TodoFilter from "./components/TodoFilter";
 import TodoList from "./components/TodoList";
+import Posts from "./pages/Posts";
+import PostDetail from "./pages/PostDetail";
+import NotFound from "./pages/NotFound";
 
 function App() {
   const [todos, setTodos] = useState(() => {
@@ -54,21 +58,38 @@ function App() {
   });
 
   return (
-    <main className="app">
-      <h1>My To-Do List</h1>
-      <p>Kelola daftar kegiatanmu dengan mudah.</p>
+    <>
+      <nav aria-label="Navigasi utama">
+        <Link to="/">Beranda</Link>{" "}
+        <Link to="/posts">Posts</Link>
+      </nav>
 
-      <TodoForm addTodo={addTodo} />
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <main className="app">
+              <h1>My To-Do List</h1>
+              <p>Kelola daftar kegiatanmu dengan mudah.</p>
 
-      <TodoFilter filter={filter} setFilter={setFilter} />
+              <TodoForm addTodo={addTodo} />
 
-      <TodoList
-        todos={filteredTodos}
-        toggleTodo={toggleTodo}
-        deleteTodo={deleteTodo}
-        editTodo={editTodo}
-      />
-    </main>
+              <TodoFilter filter={filter} setFilter={setFilter} />
+
+              <TodoList
+                todos={filteredTodos}
+                toggleTodo={toggleTodo}
+                deleteTodo={deleteTodo}
+                editTodo={editTodo}
+              />
+            </main>
+          }
+        />
+        <Route path="/posts" element={<Posts />} />
+        <Route path="/posts/:id" element={<PostDetail />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </>
   );
 }
 

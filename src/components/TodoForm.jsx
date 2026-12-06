@@ -1,31 +1,50 @@
 import { useState } from "react";
 
 function TodoForm({ addTodo }) {
-  const [input, setInput] = useState("");
+  const [text, setText] = useState("");
+  const [error, setError] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const trimmed = text.trim();
 
-    if (input.trim() === "") return;
+    if (!trimmed) {
+      setError("Kegiatan tidak boleh kosong.");
+      return;
+    }
 
-    addTodo(input);
-    setInput("");
+    if (trimmed.length < 3) {
+      setError("Kegiatan minimal 3 karakter.");
+      return;
+    }
+
+    addTodo(trimmed);
+    setText("");
+    setError("");
   };
 
   return (
-    <form className="todo-form" onSubmit={handleSubmit}>
-      <label htmlFor="todo-input" className="sr-only">
-        Kegiatan baru
-      </label>
+    <form onSubmit={handleSubmit} noValidate>
+      <label htmlFor="todo-input">Kegiatan baru</label>
       <input
         id="todo-input"
         type="text"
-        placeholder="Tambahkan kegiatan..."
-        value={input}
-        onChange={(e) => setInput(e.target.value)}
+        value={text}
+        onChange={(e) => {
+          setText(e.target.value);
+          if (error) setError("");
+        }}
+        placeholder="Tulis kegiatan..."
+        aria-invalid={error ? "true" : "false"}
+        aria-describedby={error ? "todo-form-error" : undefined}
       />
-
       <button type="submit">Tambah</button>
+
+      {error && (
+        <p id="todo-form-error" role="alert">
+          {error}
+        </p>
+      )}
     </form>
   );
 }
